@@ -1,6 +1,6 @@
 # Agent Workshops: framing and architecture
 
-Two new Maven workshops for running work with the agents the major labs launched in fall 2026. This doc records what has been decided, why, and what is still open. It is a framing and architecture doc, not a build plan; nothing here has been built yet.
+Three new Maven workshops. A and B teach running work with the agents the major labs launched in fall 2026. C, added later, teaches AI visibility (section 13); it is here so all three can be tested together. This doc records what has been decided, why, and what is still open. It is a framing and architecture doc, not a build plan; nothing here has been built yet.
 
 Status: concept agreed with Eric, 2026-12-16. Internal only (listed in `.vercelignore`).
 
@@ -210,7 +210,7 @@ This is the core artifact students write.
 ## 9. Pricing, schedule, launch
 
 - **Prices (proposed):** A $249, B $399 (raise to $497 once reviews support it). The rationale is to match the closest competitor's title, not to compete on content shoppers can't see.
-- **Schedule:** A and B each run sessions through February and March, about one day a week. A session with no signups doesn't run. Optionally show only the next 2–3 dates at a time so signups don't spread thin.
+- **Schedule:** A and B each run sessions through February and March, about one day a week. C's dates aren't set yet; test it in the same window. A session with no signups doesn't run. Optionally show only the next 2–3 dates at a time so signups don't spread thin.
 - **Listings:** live in early January. Product names in titles are fine, outcome first. Each rename is a quick edit.
 - **Launch marketing:** no free lesson yet. First email the agent-course signups and see how Maven's own promotion performs.
 - **Proof:** Eric's running system. Capture screenshots of the queue and dashboard and one chain end to end. No revenue claims; this is operations.
@@ -219,7 +219,7 @@ This is the core artifact students write.
 
 | Step | Offer |
 |---|---|
-| Core | A (your agent) and B (your agent team) |
+| Core | A (your agent), B (your agent team) and C (AI visibility) |
 | Upgrade | Dashboard build: Supabase queue next to metrics |
 | Advanced | OpenClaw / Managed Agents cohort, for when these agents can't do what you need. Eric expects few takers and it may be retired. |
 
@@ -241,4 +241,40 @@ This is the core artifact students write.
 - **Workshop economics.** Maven itself steers instructors toward courses: courses at $950+ earn 50–100% more per landing-page visit, and Maven treats workshops as a proof of concept. So the workshops only pay off with steady traffic.
   - An alternative is B as a 3-week cohort at about $950: set up, then run for real, then review and fix. Check-ins and missed runs only show over days, which suits a cohort.
   - Eric's current cohort (~$1,095) isn't getting signups, and he expects a lower price to convert more people, so the cohort is deferred. Run the low-price workshops first and measure.
-  - Before reading price as the cause, check the existing course's Maven landing-page views against its conversion rate. Maven's benchmark is 100 views a week converting at 1–2%. Low views point to traffic; decent views with conversion under 1% point to price or offer.
+  - **Checked against Maven visitor data (export of Aug 5–Dec 16, 2026; Eric's own visits excluded).** The agent course page had 465 views since mid-September. Weekly views peaked at 74 in late September and have run at about 11–33 since November. One signup from 465 views is about 0.2% of page views; views include repeat visits, so the real rate is roughly 0.3–0.5%. Maven's benchmark is 100 views a week converting at 1–2%. Both traffic and conversion are below benchmark, and traffic is the bigger gap.
+  - Total profile traffic rose from about 34 views a week in August to 332 in mid-September, then decayed to about 90. The spike matches the lightning lessons, so the free lessons are the traffic engine. That argues for running a free lesson 3–4 weeks before each workshop's first session, even though the launch plan currently defers them.
+  - Most-viewed page: the "Audit Your Website's AI Visibility" lightning lesson (508 views), which prompted Workshop C.
+
+## 13. Workshop C: AI visibility
+
+**Why it's here.** The AI visibility lightning lesson is Eric's most-viewed page on Maven (508 views). It was a demonstration, with nobody building along. Eric wants a hands-on workshop tested alongside A and B.
+
+**The market (Maven pull, 2026-12-16)**
+- **Demand:** free lessons on AI search over the last six months drew a median of 162 signups, against 109 for all lessons.
+- **Competition:** about 11 offerings, several with dates from January to March. Examples: "Close your AI visibility gaps in 4 hours", "Build Your AI Visibility System (Live Working Session)", "Get Found by AI: Own Your 2027 AEO System". Only the titles have been checked, not their content.
+
+**The design problem.** Students' sites run on different platforms (Squarespace, Wix, WordPress, Shopify), so live technical fixes don't work for a mixed room. The day is built around steps that don't depend on the platform.
+
+**Shape: measure → diagnose → fix one thing → plan**
+1. **Measure by asking the AIs directly.** Each student writes about 10 questions a buyer would really ask, runs them in ChatGPT, Claude, Gemini and Perplexity, and scores each answer: named? cited? who was named instead? Nothing to install, and it works on any platform. Seeing competitors named instead of you is the moment that sells the day.
+2. **Diagnose with the claude-seo audit** (`/seo audit theirdomain.com`). It takes 10–20 minutes, so students start it first and do step 1 while it runs.
+3. **Fix one thing live: the question where a competitor is cited and the student isn't.** The plugin writes a content brief for an answer-first page or FAQ; Claude drafts it; the student publishes it on their own site. The plugin also generates structured data (schema), which most platforms take through a custom-code box. A one-page card per platform shows where that box is.
+4. **Off-site plan.** The sources the AIs cited for competitors (Reddit, directories, reviews, "best of" lists) become each student's outreach list. Half of visibility isn't on the website.
+5. **Keep measuring.** Rerun the same question set monthly as a scheduled task in their agent. This is a natural cross-sell to Workshop A.
+
+**What students leave with:** the scorecard of who AI recommends, the audit, one page published, and a 30-day plan.
+
+**Tooling**
+- Install the claude-seo plugin (`AgriciDaniel/claude-seo`) in the Claude desktop app's Code tab, as **pre-work**, not in class. Open the session with a quick check that everyone's install worked.
+- The install screenshots already exist in `aivisibility/`, along with the lesson's deck and teaching notes.
+- Use only the plugin's free tools (audit, AI-search check, schema, content briefs). Leave out its DataForSEO features: they're paid and need an API account. The scorecard in step 1 covers measurement for free.
+
+**Proof:** StratEngine was cited in 22 of 22 checks in Google's AI Overview for "management consulting agencies vs in-house strategy teams", with almost no clicks. The point to teach: AI visibility is measured in citations, not clicks.
+
+**Format and price (proposed):** 2.5–3 hours at about $249, priced like A. The only requirement is owning a website on any platform.
+
+**Open questions for C**
+- Session dates and title.
+- Whether a non-technical student can install the plugin from the pre-work guide alone. Test it with someone new to Claude Code.
+- What the competing AI-visibility workshops actually teach, before writing the listing.
+
