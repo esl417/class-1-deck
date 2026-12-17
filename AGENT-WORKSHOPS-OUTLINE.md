@@ -238,3 +238,7 @@ This is the core artifact students write.
 - Can each corporate agent (Copilot, ChatGPT Enterprise, Gemini in Workspace) run the hourly email scan and the meeting-transcript step unattended? Check before A goes corporate.
 - Reframe the existing agent cohort so it is clearly distinct from A and B. Waiting on the one signup's reply about what they want to learn.
 - Confirm prices.
+- **Workshop economics.** Maven itself steers instructors toward courses: courses at $950+ earn 50–100% more per landing-page visit, and Maven treats workshops as a proof of concept. So the workshops only pay off with steady traffic.
+  - An alternative is B as a 3-week cohort at about $950: set up, then run for real, then review and fix. Check-ins and missed runs only show over days, which suits a cohort.
+  - Eric's current cohort (~$1,095) isn't getting signups, and he expects a lower price to convert more people, so the cohort is deferred. Run the low-price workshops first and measure.
+  - Before reading price as the cause, check the existing course's Maven landing-page views against its conversion rate. Maven's benchmark is 100 views a week converting at 1–2%. Low views point to traffic; decent views with conversion under 1% point to price or offer.
